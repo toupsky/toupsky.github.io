@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Workout Tracker{% endblock %}
+
+{% block content %}
+<h2>Current Routine (Last 7 Days)</h2>
+
+{% if current_routine %}
+    <div class="stats-grid">
+        {% for exercise in current_routine %}
+            <div class="stat-card">
+                <h3>{{ exercise.exercise_name }}</h3>
+                <div class="value">{{ exercise.frequency }}x</div>
+                <div style="font-size: 14px; margin-top: 8px; opacity: 0.9;">
+                    {% if exercise.avg_weight %}
+                        Avg: {{ "%.1f"|format(exercise.avg_weight) }} lbs
+                    {% endif %}
+                    {% if exercise.avg_sets and exercise.avg_reps %}
+                        | {{ "%.0f"|format(exercise.avg_sets) }} × {{ "%.0f"|format(exercise.avg_reps) }}
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h3>No workouts in the last 7 days</h3>
+        <p>Start logging your workouts to build your routine!</p>
+    </div>
+{% endif %}
+
+<h2 style="margin-top: 30px;">Recent Workouts</h2>
+
+{% if recent_workouts %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Exercise</th>
+                <th>Sets</th>
+                <th>Reps</th>
+                <th>Weight</th>
+                <th>Notes</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for workout in recent_workouts %}
+                <tr>
+                    <td>{{ workout.date }}</td>
+                    <td><strong>{{ workout.exercise_name }}</strong></td>
+                    <td>{{ workout.sets or '-' }}</td>
+                    <td>{{ workout.reps or '-' }}</td>
+                    <td>{{ workout.weight or '-' }}{% if workout.weight %} lbs{% endif %}</td>
+                    <td>{{ workout.notes[:30] }}{% if workout.notes|length > 30 %}...{% endif %}</td>
+                    <td>
+                        <form method="POST" action="/delete/{{ workout.id }}" style="display: inline;"
+                              onsubmit="return confirm('Are you sure you want to delete this workout?');">
+                            <button type="submit" class="btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="empty-state">
+        <h3>No workouts logged yet</h3>
+        <p>Start tracking your fitness journey today!</p>
+        <a href="/log" class="btn" style="margin-top: 20px;">Log Your First Workout</a>
+    </div>
+{% endif %}
+{% endblock %}

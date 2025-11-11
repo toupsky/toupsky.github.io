@@ -1,3 +1,8 @@
 _site
 .sass-cache
 .jekyll-metadata
+
+# Workout App
+workout_app/*.db
+workout_app/__pycache__/
+workout_app/uploads/*.csv

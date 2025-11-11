@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Log Workout - Workout Tracker{% endblock %}
+
+{% block content %}
+<h2>Log a Workout</h2>
+
+<form method="POST" action="/log">
+    <div class="form-group">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" value="{{ today }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="exercise_name">Exercise Name</label>
+        <input type="text" id="exercise_name" name="exercise_name"
+               placeholder="e.g., Bench Press, Squats, Deadlift" required>
+    </div>
+
+    <div class="form-group">
+        <label for="sets">Sets</label>
+        <input type="number" id="sets" name="sets" min="0" placeholder="e.g., 3">
+    </div>
+
+    <div class="form-group">
+        <label for="reps">Reps</label>
+        <input type="number" id="reps" name="reps" min="0" placeholder="e.g., 10">
+    </div>
+
+    <div class="form-group">
+        <label for="weight">Weight (lbs)</label>
+        <input type="number" id="weight" name="weight" step="0.1" min="0" placeholder="e.g., 135">
+    </div>
+
+    <div class="form-group">
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" name="notes" placeholder="How did it feel? Any observations?"></textarea>
+    </div>
+
+    <button type="submit">Log Workout</button>
+    <a href="/" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+</form>
+
+<script>
+    // Add common exercises as datalist suggestions
+    const exercises = [
+        'Bench Press', 'Squat', 'Deadlift', 'Overhead Press', 'Barbell Row',
+        'Pull-ups', 'Chin-ups', 'Dips', 'Lunges', 'Leg Press',
+        'Leg Curl', 'Leg Extension', 'Bicep Curl', 'Tricep Extension',
+        'Lateral Raise', 'Front Raise', 'Calf Raise', 'Plank', 'Running', 'Cycling'
+    ];
+
+    const input = document.getElementById('exercise_name');
+    const datalist = document.createElement('datalist');
+    datalist.id = 'exercise-suggestions';
+
+    exercises.forEach(exercise => {
+        const option = document.createElement('option');
+        option.value = exercise;
+        datalist.appendChild(option);
+    });
+
+    document.body.appendChild(datalist);
+    input.setAttribute('list', 'exercise-suggestions');
+</script>
+{% endblock %}

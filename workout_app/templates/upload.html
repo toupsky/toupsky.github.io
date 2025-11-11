@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Import CSV - Workout Tracker{% endblock %}
+
+{% block content %}
+<h2>Import Workout Data from CSV</h2>
+
+<div style="background: #f8f9fa; padding: 20px; border-radius: 5px; margin-bottom: 30px;">
+    <h3 style="margin-bottom: 10px; color: #667eea;">CSV Format Requirements</h3>
+    <p style="margin-bottom: 10px;">Your CSV file should have the following columns (case-insensitive):</p>
+    <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><strong>date</strong> - Date in YYYY-MM-DD format (required)</li>
+        <li><strong>exercise_name</strong> or <strong>exercise</strong> - Name of the exercise (required)</li>
+        <li><strong>sets</strong> - Number of sets (optional)</li>
+        <li><strong>reps</strong> - Number of reps (optional)</li>
+        <li><strong>weight</strong> - Weight in pounds (optional)</li>
+        <li><strong>notes</strong> - Additional notes (optional)</li>
+    </ul>
+
+    <p style="margin-top: 15px;"><strong>Example CSV:</strong></p>
+    <pre style="background: white; padding: 10px; border-radius: 3px; overflow-x: auto;">date,exercise_name,sets,reps,weight,notes
+2024-01-15,Bench Press,3,10,135,Felt strong
+2024-01-15,Squats,4,8,185,Good depth
+2024-01-17,Deadlift,3,5,225,New PR!</pre>
+</div>
+
+<form method="POST" action="/upload" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="file">Choose CSV File</label>
+        <input type="file" id="file" name="file" accept=".csv" required
+               style="padding: 10px; border: 2px dashed #ddd;">
+    </div>
+
+    <button type="submit">Import Workouts</button>
+    <a href="/" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+</form>
+
+<div style="margin-top: 30px; padding: 15px; background: #fff3cd; border-radius: 5px; border: 1px solid #ffeaa7;">
+    <strong>Note:</strong> Importing will add the workouts to your existing data. It will not delete or replace any existing workouts.
+</div>
+{% endblock %}
